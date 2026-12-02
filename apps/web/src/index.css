@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+/*
+  ---break---
+*/
+
+@layer base {
+  :root {
+    --background: 45 25% 97%;
+    --foreground: 187 45% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 187 45% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 187 45% 11%;
+    --primary: 185 89% 22%;
+    --primary-foreground: 45 40% 97%;
+    --secondary: 183 28% 92%;
+    --secondary-foreground: 185 89% 16%;
+    --muted: 45 14% 92%;
+    --muted-foreground: 187 10% 42%;
+    --accent: 183 87% 30%;
+    --accent-foreground: 45 40% 97%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 45 40% 97%;
+    --border: 187 14% 85%;
+    --input: 187 14% 78%;
+    --ring: 185 89% 22%;
+    --radius: 0.375rem;
+    --sidebar-background: 186 88% 13%;
+    --sidebar-foreground: 45 22% 90%;
+    --sidebar-primary: 183 87% 36%;
+    --sidebar-primary-foreground: 45 40% 97%;
+    --sidebar-accent: 186 70% 19%;
+    --sidebar-accent-foreground: 45 40% 97%;
+    --sidebar-border: 186 60% 22%;
+    --sidebar-ring: 183 87% 36%;
+  }
+  .dark {
+    --background: 187 40% 8%;
+    --foreground: 45 25% 94%;
+    --card: 187 35% 11%;
+    --card-foreground: 45 25% 94%;
+    --popover: 187 35% 11%;
+    --popover-foreground: 45 25% 94%;
+    --primary: 183 87% 36%;
+    --primary-foreground: 45 40% 97%;
+    --secondary: 186 30% 18%;
+    --secondary-foreground: 45 25% 94%;
+    --muted: 186 25% 16%;
+    --muted-foreground: 187 12% 62%;
+    --accent: 183 87% 36%;
+    --accent-foreground: 45 40% 97%;
+    --destructive: 0 62.8% 40%;
+    --destructive-foreground: 45 40% 97%;
+    --border: 186 25% 20%;
+    --input: 186 25% 24%;
+    --ring: 183 87% 40%;
+    --sidebar-background: 187 45% 7%;
+    --sidebar-foreground: 45 22% 90%;
+    --sidebar-primary: 183 87% 36%;
+    --sidebar-primary-foreground: 45 40% 97%;
+    --sidebar-accent: 186 45% 15%;
+    --sidebar-accent-foreground: 45 40% 97%;
+    --sidebar-border: 186 40% 18%;
+    --sidebar-ring: 183 87% 40%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+}
+
+/* Poppins is loaded at 400/500/600/700 only. Map the heavier Tailwind
+   weight utilities down to 700 so every heading and KPI number renders
+   with a real (non-synthesised) weight, keeping a clear hierarchy:
+   700 for display headings + KPI numbers, 600 for sub-headings/labels,
+   500 for emphasised body, 400 for body text. Declared unlayered so it
+   overrides Tailwind's @layer utilities. */
+.font-black,
+.font-extrabold {
+  font-weight: 700;
+}
+
+/* ---- KPI / stat card number sizing ----
+   Large figures (e.g. "US$42,600.00") used to clip out of narrow cards.
+   Each stat card opts in with `.kpi-card` (a CSS container query context),
+   then its number scales with the card's own width via `cqw` between a
+   safe min and max — so it never overflows, never wraps mid-number, and
+   never gets cut off, regardless of digit count or breakpoint. */
+.kpi-card {
+  container-type: inline-size;
+}
+.kpi-card .font-black {
+  font-size: clamp(1rem, 8cqw, 2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+/* Compact mini-stat grids (e.g. dashboard programme widgets, report
+   summary cells). Each grid cell becomes its own container so the figure
+   scales to the cell, not the whole card. */
+.kpi-mini-grid > div {
+  container-type: inline-size;
+}
+.kpi-mini-grid .font-black {
+  font-size: clamp(0.8rem, 10cqw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* Print — used by the Donor Report "Export PDF" action and the Attendance
+   Monthly Summary "Print / Export" action (window.print). Hides the whole
+   page chrome (sidebar, top bar, tabs) and reveals only the `.print-area`. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+  }
+  .print-area {
+    position: absolute !important;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    display: block !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+}
